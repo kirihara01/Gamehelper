@@ -54,16 +54,13 @@ jobs:
           5. 重新啟動 GameHelper。
 
           此套件僅包含 Atlas2 插件，不包含 GameHelper 主程式。
-          '@ | Set-Content -Encoding UTF8 "$package/安裝說明.txt"
+          '@ | Set-Content -Encoding UTF8 "$package/INSTALL.txt"
 
-          Compress-Archive -Path "$package/*" -DestinationPath "artifacts/Atlas2-zh-Hant.zip" -Force
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: Atlas2-zh-Hant
-          path: |
-            artifacts/Atlas2-zh-Hant.zip
-            artifacts/Atlas2-zh-Hant/**
+          path: artifacts/Atlas2-zh-Hant/
           if-no-files-found: error
           retention-days: 30
