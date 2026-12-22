@@ -1,6 +1,7 @@
 namespace Atlas2
 {
     using GameHelper;
+    using GameHelper.Localization;
     using GameHelper.RemoteObjects.States.InGameStateObjects;
     using GameHelper.RemoteObjects.UiElement;
     using GameHelper.Utils;
@@ -331,7 +332,10 @@ namespace Atlas2
             if (ritualPool != null) return;
             try
             {
-                var path = Path.Join(DllDirectory, "json", "ritualmods.json");
+                var fileName = OverlayLocalization.CurrentLanguage == OverlayLanguage.ChineseTraditional
+                    ? "ritualmods.zh-Hant.json"
+                    : "ritualmods.json";
+                var path = Path.Join(DllDirectory, "json", fileName);
                 ritualPool = File.Exists(path)
                     ? (JsonConvert.DeserializeObject<RitualPoolFile>(File.ReadAllText(path))?.Rows ?? new())
                     : new();
