@@ -1592,7 +1592,7 @@
                    Math.Abs(a.W - b.W) < eps;
         }
 
-        private static void PathRow(string label, ref bool enabled, ref Vector4 color, ref int maxHops)
+        private void PathRow(string label, ref bool enabled, ref Vector4 color, ref int maxHops)
         {
             ImGui.Checkbox($"##{label}Enabled", ref enabled);
             ImGui.SameLine();
