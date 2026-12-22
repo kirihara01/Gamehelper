@@ -1,0 +1,68 @@
+name: Build Atlas2 Traditional Chinese
+
+on:
+  push:
+    branches:
+      - zh-Hant-atlas2
+    paths:
+      - 'Plugins/Atlas2/**'
+      - 'GameHelper/Localization/**'
+      - '.github/workflows/build-atlas2-zh-hant.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build Atlas2
+        run: dotnet build Plugins/Atlas2/Atlas2.csproj --configuration Release --verbosity minimal
+
+      - name: Package plugin
+        shell: pwsh
+        run: |
+          $source = "GameHelper/bin/Release/net10.0-windows/Plugins/Atlas2"
+          if (!(Test-Path "$source/Atlas2.dll")) {
+            throw "Atlas2.dll was not produced at $source"
+          }
+
+          $package = "artifacts/Atlas2-zh-Hant"
+          New-Item -ItemType Directory -Force -Path $package | Out-Null
+          Copy-Item "$source/Atlas2.dll" $package
+          if (Test-Path "$source/json") { Copy-Item "$source/json" $package -Recurse }
+          if (Test-Path "$source/icons") { Copy-Item "$source/icons" $package -Recurse }
+          if (Test-Path "$source/Localization") { Copy-Item "$source/Localization" $package -Recurse }
+
+          @'
+          Atlas2 繁體中文安裝說明
+
+          1. 關閉 GameHelper。
+          2. 備份目前的 Plugins/Atlas2 資料夾。
+          3. 將本壓縮包中的 Atlas2.dll、json、icons、Localization 複製到 GameHelper/Plugins/Atlas2。
+          4. 確認 GameHelper 設定中的介面語言為繁體中文（zh-Hant）。
+          5. 重新啟動 GameHelper。
+
+          此套件僅包含 Atlas2 插件，不包含 GameHelper 主程式。
+          '@ | Set-Content -Encoding UTF8 "$package/安裝說明.txt"
+
+          Compress-Archive -Path "$package/*" -DestinationPath "artifacts/Atlas2-zh-Hant.zip" -Force
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atlas2-zh-Hant
+          path: |
+            artifacts/Atlas2-zh-Hant.zip
+            artifacts/Atlas2-zh-Hant/**
+          if-no-files-found: error
+          retention-days: 30
