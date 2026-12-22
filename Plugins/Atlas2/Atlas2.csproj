@@ -36,13 +36,19 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="json\ritualmods.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="json\ritualmods.zh-Hant.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="Localization\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
     <None Update="json\mapcontent.json" CopyToOutputDirectory="PreserveNewest" />
     <None Include="icons\*.png" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <Target Name="CopyFiles" AfterTargets="Build">
     <Copy SourceFiles="$(OutDir)$(TargetName)$(TargetExt);$(OutDir)$(TargetName).pdb;" DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)" SkipUnchangedFiles="true" />
-    <Copy SourceFiles="$(OutDir)json\biome.json;$(OutDir)json\content.json;$(OutDir)json\ritualmods.json" DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)\json" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="$(OutDir)json\biome.json;$(OutDir)json\content.json;$(OutDir)json\ritualmods.json;$(OutDir)json\ritualmods.zh-Hant.json" DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)\json" SkipUnchangedFiles="true" />
+    <ItemGroup><DeployLocalization Include="$(OutDir)Localization\*.json" /></ItemGroup>
+    <Copy SourceFiles="@(DeployLocalization)" DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)\Localization" SkipUnchangedFiles="true" Condition="'@(DeployLocalization)' != ''" />
     <ItemGroup><DeployIcons Include="$(OutDir)icons\*.png" /></ItemGroup>
     <Copy SourceFiles="@(DeployIcons)" DestinationFolder="..\..\GameHelper\$(OutDir)Plugins\$(ProjectName)\icons" SkipUnchangedFiles="true" Condition="'@(DeployIcons)' != ''" />
   </Target>
