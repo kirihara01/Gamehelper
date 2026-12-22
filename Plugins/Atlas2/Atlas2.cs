@@ -327,13 +327,13 @@
                             MoveMapGroup(i, 1);
                         }
                         ImGui.SameLine();
-                        if (ImGui.Button($"Rename Group##{i}"))
+                        if (ImGui.Button($"{PluginText.T("atlas.rename_group", "Rename Group")}##{i}"))
                         {
                             NewGroupName = mapGroup.Name;
                             ImGui.OpenPopup($"RenamePopup##{i}");
                         }
                         ImGui.SameLine();
-                        if (ImGui.Button($"Delete Group##{i}"))
+                        if (ImGui.Button($"{PluginText.T("atlas.delete_group", "Delete Group")}##{i}"))
                         {
                             DeleteMapGroup(i);
                         }
@@ -352,14 +352,14 @@
                                 mapGroup.Maps[j] = mapName;
 
                             ImGui.SameLine();
-                            if (ImGui.Button($"Delete##MapNameDelete{i}-{j}"))
+                            if (ImGui.Button($"{PluginText.T("atlas.remove", "Remove")}##MapNameDelete{i}-{j}"))
                             {
                                 mapGroup.Maps.RemoveAt(j);
                                 break;
                             }
                         }
 
-                        if (ImGui.Button($"Add new map##AddNewMap{i}"))
+                        if (ImGui.Button($"{PluginText.T("atlas.add_map", "Add map")}##AddNewMap{i}"))
                             mapGroup.Maps.Add(string.Empty);
 
                         if (ImGui.BeginPopupModal($"RenamePopup##{i}", ImGuiWindowFlags.AlwaysAutoResize))
@@ -1648,7 +1648,7 @@
                         ImGui.SetNextItemWidth(260);
                         if (ImGui.InputTextWithHint($"##map{j}", "map name", ref map, 256)) category.Maps[j] = map;
                         ImGui.SameLine();
-                        if (ImGui.SmallButton($"Remove##map{j}")) { category.Maps.RemoveAt(j); break; }
+                        if (ImGui.SmallButton($"{PluginText.T("atlas.remove", "Remove")}##map{j}")) { category.Maps.RemoveAt(j); break; }
                     }
                     if (ImGui.SmallButton(PluginText.T("atlas.add_map", "Add map"))) category.Maps.Add(string.Empty);
 
