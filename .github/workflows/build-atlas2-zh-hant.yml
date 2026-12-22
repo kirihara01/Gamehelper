@@ -31,10 +31,11 @@ jobs:
       - name: Package plugin
         shell: pwsh
         run: |
-          $source = "GameHelper/bin/Release/net10.0-windows/Plugins/Atlas2"
-          if (!(Test-Path "$source/Atlas2.dll")) {
-            throw "Atlas2.dll was not produced at $source"
+          $dll = Get-ChildItem "GameHelper/bin/Release/net10.0-windows" -Filter "Atlas2.dll" -Recurse | Select-Object -First 1
+          if ($null -eq $dll) {
+            throw "Atlas2.dll was not found under GameHelper/bin/Release/net10.0-windows"
           }
+          $source = $dll.Directory.FullName
 
           $package = "artifacts/Atlas2-zh-Hant"
           New-Item -ItemType Directory -Force -Path $package | Out-Null
