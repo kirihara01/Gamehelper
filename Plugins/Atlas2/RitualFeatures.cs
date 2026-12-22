@@ -712,9 +712,28 @@ namespace Atlas2
                 return cached;
 
             string r;
-            var m = System.Text.RegularExpressions.Regex.Match(text, @"^(\d+) (.+?Orbs?.*)$");
+            var m = System.Text.RegularExpressions.Regex.Match(text, @"^(\\d+) (.+?Orbs?.*)$");
+            var zhCurrency = System.Text.RegularExpressions.Regex.Match(text, @"^(\\d+) 顆(.+)$");
             if (m.Success)
                 r = $"{m.Groups[2].Value} x{m.Groups[1].Value}";
+            else if (zhCurrency.Success)
+                r = $"{zhCurrency.Groups[2].Value} x{zhCurrency.Groups[1].Value}";
+            else if (text.EndsWith("預兆", StringComparison.Ordinal))
+                r = "預兆：" + text[..^2];
+            else if (text.StartsWith("包含", StringComparison.Ordinal))
+                r = text["包含".Length..].Trim();
+            else if (text.Contains("額外的幽林怪物", StringComparison.Ordinal))
+                r = "+怪物群";
+            else if (text.Contains("首次重新擲出恩惠不消耗", StringComparison.Ordinal))
+                r = "+免費重擲";
+            else if (text.Contains("額外獲得一次恩惠重新擲骰", StringComparison.Ordinal))
+                r = "+1 次重擲";
+            else if (text.Contains("重新擲出恩惠所需的貢禮降低", StringComparison.Ordinal))
+                r = "重擲費用 -20%";
+            else if (text.Contains("被獻祭的怪物提供的貢禮增加", StringComparison.Ordinal))
+                r = "貢禮 +25%";
+            else if (text.Contains("恩惠數量增加", StringComparison.Ordinal))
+                r = "+恩惠數量";
             else if (text.StartsWith("Omen of ", StringComparison.OrdinalIgnoreCase))
                 r = "Omen: " + text["Omen of ".Length..];
             else if (text.StartsWith("Contains a very rare Unique", StringComparison.OrdinalIgnoreCase))
