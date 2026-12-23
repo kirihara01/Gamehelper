@@ -1600,9 +1600,47 @@
             ImGui.SameLine();
             ImGui.SetNextItemWidth(80);
             ImGui.SliderInt($"##{label}Hops", ref maxHops, 1, 200);
-            ImGuiHelper.ToolTip(PluginText.T("atlas.maximum_path_length", "Maximum path length in maps to clear."));
+            ImGuiHelper.ToolTip("允许经过的最大地图数量。");
             ImGui.SameLine();
             ImGui.Text(label);
+        }
+
+        // Simplified-Chinese display labels for built-in route groups. Internal keys and map names
+        // stay English so matching and saved settings remain compatible with the game data.
+        private static string LocalizedCategoryName(MapGroupSettings category)
+        {
+            if (string.IsNullOrEmpty(category.BuiltInKey)) return category.Name;
+            return category.BuiltInKey switch
+            {
+                "search" => "搜索",
+                "lineage" => "谱系地图",
+                "corrupted_nexus" => "腐化枢纽",
+                "grand_mirror" => "巨型镜像",
+                "atlas_progression" => "异界进程",
+                "quests" => "任务",
+                "ritual" => "祭祀",
+                "breach" => "裂隙",
+                "expedition" => "远征",
+                "abyss" => "深渊",
+                "temple" => "神殿",
+                "arbiter" => "城塞",
+                "towers" => "高塔",
+                "good" => "优质地图",
+                "unique" => "传奇地图",
+                "special" => "特殊地图",
+                _ => category.Name,
+            };
+        }
+
+        private static string LocalizedTargetName(string target)
+        {
+            return target switch
+            {
+                "Current search query" => "当前搜索条件",
+                "Corrupted Nexus content" => "腐化枢纽内容",
+                "Grand Mirror content" => "巨型镜像内容",
+                _ => target,
+            };
         }
 
         private void DrawUnifiedCategories()
@@ -1622,7 +1660,7 @@
                 ImGui.SetNextItemWidth(75);
                 ImGui.SliderInt("##hops", ref category.MaxHops, 1, 200);
                 ImGui.SameLine();
-                bool open = ImGui.TreeNode($"{category.Name}##category");
+                bool open = ImGui.TreeNode($"{LocalizedCategoryName(category)}##category");
                 if (open)
                 {
                     ImGui.Indent(16f);
@@ -1639,14 +1677,14 @@
                     foreach (var target in targetNames)
                     {
                         bool enabled = category.BuiltInTargets[target];
-                        if (ImGui.Checkbox($"{target}##fixed", ref enabled)) category.BuiltInTargets[target] = enabled;
+                        if (ImGui.Checkbox($"{LocalizedTargetName(target)}##fixed", ref enabled)) category.BuiltInTargets[target] = enabled;
                     }
 
                     for (int j = 0; j < category.Maps.Count; j++)
                     {
                         var map = category.Maps[j];
                         ImGui.SetNextItemWidth(260);
-                        if (ImGui.InputTextWithHint($"##map{j}", "map name", ref map, 256)) category.Maps[j] = map;
+                        if (ImGui.InputTextWithHint($"##map{j}", "地图名称", ref map, 256)) category.Maps[j] = map;
                         ImGui.SameLine();
                         if (ImGui.SmallButton($"{PluginText.T("atlas.remove", "Remove")}##map{j}")) { category.Maps.RemoveAt(j); break; }
                     }
@@ -1670,7 +1708,7 @@
                 ImGui.PopID();
             }
 
-            ImGui.InputTextWithHint("##newCategory", "new category name", ref Settings.GroupNameInput, 256);
+            ImGui.InputTextWithHint("##newCategory", "新分类名称", ref Settings.GroupNameInput, 256);
             ImGui.SameLine();
             if (ImGui.Button(PluginText.T("atlas.add_category", "Add category")) && !string.IsNullOrWhiteSpace(Settings.GroupNameInput))
             {
