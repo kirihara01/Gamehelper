@@ -169,40 +169,40 @@
             ImGui.SeparatorText(PluginText.T("atlas.show_shortest_path", "Show shortest path to"));
             DrawUnifiedCategories();
 
-            ImGui.SliderFloat(PluginText.T("atlas.path_thickness", "Path Thickness"), ref Settings.PathLineThickness, 1.0f, 8.0f);
-            ImGui.Checkbox(PluginText.Label("atlas.path_outlines", "Outline Paths", "pathOutlines"),
+            ImGui.SliderFloat(PluginText.T("atlas.path_thickness", "路径粗细"), ref Settings.PathLineThickness, 1.0f, 8.0f);
+            ImGui.Checkbox(PluginText.Label("atlas.path_outlines", "显示路径外框", "pathOutlines"),
                 ref Settings.PathOutlines);
             ImGui.SameLine();
             ColorSwatch("##PathOutlineColor", ref Settings.PathOutlineColor);
             if (Settings.PathOutlines)
-                ImGui.SliderFloat(PluginText.Label("atlas.path_outline_thickness", "Path Outline Thickness", "pathOutlineThickness"),
+                ImGui.SliderFloat(PluginText.Label("atlas.path_outline_thickness", "路径外框粗细", "pathOutlineThickness"),
                     ref Settings.PathOutlineThickness, 0.5f, 6f, "%.1f px");
 
-            ImGui.SeparatorText(PluginText.T("atlas.atlas_settings", "Atlas Settings"));
-            ImGui.Checkbox(PluginText.T("atlas.hide_completed_maps", "Hide Completed Maps"), ref Settings.HideCompletedMaps);
-            ImGui.Checkbox(PluginText.T("atlas.hide_inaccessible_maps", "Hide Not Accessible Maps"), ref Settings.HideNotAccessibleMaps);
-            ImGui.Checkbox(PluginText.T("atlas.show_map_counts", "Show Map Counts"), ref Settings.ShowMapCounts);
-            ImGuiHelper.ToolTip(PluginText.T("atlas.map_counts_hint", "Draw connected-node and badge counts under each map label on the Atlas."));
-            ImGui.Checkbox(PluginText.T("atlas.show_content", "Show Content"), ref Settings.ShowContent);
-            ImGuiHelper.ToolTip(PluginText.T("atlas.show_content_hint", "Draw the node's content under each map label, using the known names."));
+            ImGui.SeparatorText(PluginText.T("atlas.atlas_settings", "异界地图设置"));
+            ImGui.Checkbox(PluginText.T("atlas.hide_completed_maps", "隐藏已完成的地图"), ref Settings.HideCompletedMaps);
+            ImGui.Checkbox(PluginText.T("atlas.hide_inaccessible_maps", "隐藏无法进入的地图"), ref Settings.HideNotAccessibleMaps);
+            ImGui.Checkbox(PluginText.T("atlas.show_map_counts", "显示地图数量"), ref Settings.ShowMapCounts);
+            ImGuiHelper.ToolTip(PluginText.T("atlas.map_counts_hint", "在异界地图标签下显示相连节点和徽章数量。"));
+            ImGui.Checkbox(PluginText.T("atlas.show_content", "显示地图内容"), ref Settings.ShowContent);
+            ImGuiHelper.ToolTip(PluginText.T("atlas.show_content_hint", "在每个地图标签下显示该节点已识别的内容。"));
             ImGui.SameLine();
-            ImGui.Checkbox(PluginText.T("atlas.show_node_index", "Show Node Index (debug/RE)"), ref Settings.ShowNodeIndex);
+            ImGui.Checkbox(PluginText.T("atlas.show_node_index", "显示节点索引（调试/逆向分析）"), ref Settings.ShowNodeIndex);
             if (Settings.ShowContent)
             {
                 ImGui.Indent();
-                ImGui.Checkbox(PluginText.T("atlas.show_content_icons", "Show Content Icons"), ref Settings.ShowContentIcons);
+                ImGui.Checkbox(PluginText.T("atlas.show_content_icons", "显示内容图标"), ref Settings.ShowContentIcons);
                 if (Settings.ShowContentIcons)
-                    ImGui.SliderFloat(PluginText.T("atlas.content_icon_size", "Content Icon Size"), ref Settings.ContentIconSize, 16f, 64f);
-                ImGui.Checkbox(PluginText.T("atlas.debug_content", "Debug Content"), ref Settings.ShowContentDebug);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.debug_content_hint", "Also show unmapped content as its raw 0x value (for identifying new content)."));
+                    ImGui.SliderFloat(PluginText.T("atlas.content_icon_size", "内容图标大小"), ref Settings.ContentIconSize, 16f, 64f);
+                ImGui.Checkbox(PluginText.T("atlas.debug_content", "调试内容"), ref Settings.ShowContentDebug);
+                ImGuiHelper.ToolTip(PluginText.T("atlas.debug_content_hint", "同时显示尚未识别内容的原始 0x 数值，用于识别新内容。"));
                 ImGui.Unindent();
             }
-            ImGui.Checkbox(PluginText.T("atlas.show_biome_border", "Show Biome Border"), ref Settings.ShowBiomeBorder);
+            ImGui.Checkbox(PluginText.T("atlas.show_biome_border", "显示生物群系边框"), ref Settings.ShowBiomeBorder);
             if (Settings.ShowBiomeBorder)
-                if (ImGui.TreeNode(PluginText.T("atlas.biome_settings", "Biome Settings")))
+                if (ImGui.TreeNode(PluginText.T("atlas.biome_settings", "生物群系设置")))
                 {
                     ImGui.SetNextItemWidth(180);
-                    ImGui.SliderFloat(PluginText.T("atlas.biome_border_thickness", "Biome Border Thickness"), ref Settings.BiomeBorderThickness, 1.0f, 6.0f);
+                    ImGui.SliderFloat(PluginText.T("atlas.biome_border_thickness", "生物群系边框粗细"), ref Settings.BiomeBorderThickness, 1.0f, 6.0f);
 
                     if (ImGui.BeginTable("split", 3))
                     {
@@ -244,62 +244,62 @@
                     ImGui.TreePop();
                 }
 
-            ImGui.Checkbox(PluginText.T("atlas.show_atlas_graph", "Show Atlas Graph"), ref Settings.ShowAtlasGraph);
+            ImGui.Checkbox(PluginText.T("atlas.show_atlas_graph", "显示异界地图连线"), ref Settings.ShowAtlasGraph);
             if (Settings.ShowAtlasGraph)
             {
                 ImGui.SameLine();
                 ColorSwatch("##AtlasGraphLineColor", ref Settings.AtlasGraphLineColor);
-                ImGui.SliderFloat(PluginText.Label("atlas.graph_thickness", "Graph Line Thickness", "graphThickness"),
+                ImGui.SliderFloat(PluginText.Label("atlas.graph_thickness", "连线粗细", "graphThickness"),
                     ref Settings.AtlasGraphThickness, 1f, 10f, "%.1f");
-                ImGui.Checkbox(PluginText.Label("atlas.graph_outlines", "Outline Graph Lines", "graphOutlines"),
+                ImGui.Checkbox(PluginText.Label("atlas.graph_outlines", "显示连线外框", "graphOutlines"),
                     ref Settings.AtlasGraphOutlines);
                 ImGui.SameLine();
                 ColorSwatch("##AtlasGraphOutlineColor", ref Settings.AtlasGraphOutlineColor);
                 if (Settings.AtlasGraphOutlines)
-                    ImGui.SliderFloat(PluginText.Label("atlas.graph_outline_thickness", "Graph Outline Thickness", "graphOutlineThickness"),
+                    ImGui.SliderFloat(PluginText.Label("atlas.graph_outline_thickness", "连线外框粗细", "graphOutlineThickness"),
                         ref Settings.AtlasGraphOutlineThickness, 0.5f, 6f, "%.1f px");
-                ImGui.SliderFloat(PluginText.T("atlas.graph_x_offset", "Graph X-Offset"), ref Settings.AtlasGraphOffsetX, -200f, 200f);
-                ImGui.SliderFloat(PluginText.T("atlas.graph_y_offset", "Graph Y-Offset"), ref Settings.AtlasGraphOffsetY, -200f, 200f);
+                ImGui.SliderFloat(PluginText.T("atlas.graph_x_offset", "连线 X 轴偏移"), ref Settings.AtlasGraphOffsetX, -200f, 200f);
+                ImGui.SliderFloat(PluginText.T("atlas.graph_y_offset", "连线 Y 轴偏移"), ref Settings.AtlasGraphOffsetY, -200f, 200f);
             }
 
-            if (ImGui.TreeNode(PluginText.T("atlas.uncharted_waters", "Uncharted Waters")))
+            if (ImGui.TreeNode(PluginText.T("atlas.uncharted_waters", "未知水域")))
             {
-                ImGui.Checkbox(PluginText.T("atlas.highlight_ship_leylines", "Highlight hovered ship leylines"), ref Settings.ShowUnchartedLeylines);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.highlight_ship_leylines_hint", "Highlights the atlas nodes and connections revealed by the hovered Uncharted Waters ship."));
+                ImGui.Checkbox(PluginText.T("atlas.highlight_ship_leylines", "高亮鼠标悬停船只揭示的航线"), ref Settings.ShowUnchartedLeylines);
+                ImGuiHelper.ToolTip(PluginText.T("atlas.highlight_ship_leylines_hint", "高亮鼠标悬停的未知水域船只所揭示的地图节点与连线。"));
                 if (Settings.ShowUnchartedLeylines)
                 {
-                    ImGui.ColorEdit4(PluginText.T("atlas.leyline_color", "Leyline Color"), ref Settings.UnchartedLeylineColor);
-                    ImGui.SliderFloat(PluginText.T("atlas.leyline_thickness", "Leyline Thickness"), ref Settings.UnchartedLeylineThickness, 1f, 12f);
+                    ImGui.ColorEdit4(PluginText.T("atlas.leyline_color", "航线颜色"), ref Settings.UnchartedLeylineColor);
+                    ImGui.SliderFloat(PluginText.T("atlas.leyline_thickness", "航线粗细"), ref Settings.UnchartedLeylineThickness, 1f, 12f);
                 }
 
-                ImGui.Checkbox(PluginText.T("atlas.show_ships_in_fog", "Show ships in fog"), ref Settings.ShowShipsInFog);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.show_ships_in_fog_hint", "Marks Uncharted Waters ships that the game is not currently rendering."));
+                ImGui.Checkbox(PluginText.T("atlas.show_ships_in_fog", "显示迷雾中的船只"), ref Settings.ShowShipsInFog);
+                ImGuiHelper.ToolTip(PluginText.T("atlas.show_ships_in_fog_hint", "标记游戏当前未渲染的未知水域船只。"));
                 if (Settings.ShowShipsInFog)
-                    ImGui.SliderFloat(PluginText.T("atlas.ship_icon_size", "Ship Icon Size"), ref Settings.ShipIconSize, 16f, 96f);
+                    ImGui.SliderFloat(PluginText.T("atlas.ship_icon_size", "船只图标大小"), ref Settings.ShipIconSize, 16f, 96f);
                 ImGui.TreePop();
             }
 
-            ImGui.SeparatorText(L("atlas.hideouts", "Player hideouts"));
-            ImGui.Checkbox(Loc.Label("atlas.show_hideout_window", "Show hideout rewards window", "Atlas2HideoutWindow"), ref Settings.ShowHideoutRewardsWindow);
-            ImGuiHelper.ToolTip(L("atlas.show_hideout_window_hint", "Groups loaded player hideouts by reward. Select a hideout to draw a route from the nearest accessible map."));
-            ImGui.Checkbox(Loc.Label("atlas.show_hideout_labels", "Show reward labels on hideouts", "Atlas2HideoutLabels"), ref Settings.ShowHideoutRewardLabels);
+            ImGui.SeparatorText(L("atlas.hideouts", "玩家藏身处"));
+            ImGui.Checkbox(Loc.Label("atlas.show_hideout_window", "显示藏身处奖励窗口", "Atlas2HideoutWindow"), ref Settings.ShowHideoutRewardsWindow);
+            ImGuiHelper.ToolTip(L("atlas.show_hideout_window_hint", "按奖励整理已载入区域中的玩家藏身处。选择藏身处即可从最近的可进入地图绘制路线。"));
+            ImGui.Checkbox(Loc.Label("atlas.show_hideout_labels", "在藏身处上显示奖励标签", "Atlas2HideoutLabels"), ref Settings.ShowHideoutRewardLabels);
 
-            if (ImGui.TreeNode(PluginText.T("atlas.ritual_atlas_line", "Ritual Atlas Line")))
+            if (ImGui.TreeNode(PluginText.T("atlas.ritual_atlas_line", "祭祀地图路线")))
             {
-                ImGui.Checkbox(PluginText.T("atlas.predict_ritual_mods", "Predict Ritual mods"), ref Settings.ShowRitualPrediction);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.predict_ritual_mods_hint", "Predicts the deterministic Rite modifiers for eligible Ritual-line routes."));
-                ImGui.Checkbox(PluginText.T("atlas.head_of_the_king_planner", "Head of the King planner"), ref Settings.ShowRitualPlanner);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.head_of_the_king_planner_hint", "Lists and highlights Ritual routes and their predicted rewards while line mode is active."));
+                ImGui.Checkbox(PluginText.T("atlas.predict_ritual_mods", "预测祭祀词缀"), ref Settings.ShowRitualPrediction);
+                ImGuiHelper.ToolTip(PluginText.T("atlas.predict_ritual_mods_hint", "预测符合条件的祭祀路线所对应的固定祭祀词缀。"));
+                ImGui.Checkbox(PluginText.T("atlas.head_of_the_king_planner", "王者之首规划器"), ref Settings.ShowRitualPlanner);
+                ImGuiHelper.ToolTip(PluginText.T("atlas.head_of_the_king_planner_hint", "在线路模式启用时，列出并高亮祭祀路线及其预测奖励。"));
                 if (Settings.ShowRitualPlanner)
                     DrawRewardWeightsTable();
                 ImGui.TreePop();
             }
 
-            ImGui.SeparatorText(PluginText.T("atlas.layout_settings", "Layout Settings"));
+            ImGui.SeparatorText(PluginText.T("atlas.layout_settings", "布局设置"));
             var nudge = Settings.AnchorNudge;
-            if (ImGui.SliderFloat2(PluginText.T("atlas.layout_nudge", "Layout Nudge (px)"), ref nudge, -60f, 60f))
+            if (ImGui.SliderFloat2(PluginText.T("atlas.layout_nudge", "布局微调（像素）"), ref nudge, -60f, 60f))
                 Settings.AnchorNudge = nudge;
-            ImGui.SliderFloat(PluginText.T("atlas.scale_multiplier", "Scale Multiplier"), ref Settings.ScaleMultiplier, 0.5f, 3.0f);
+            ImGui.SliderFloat(PluginText.T("atlas.scale_multiplier", "缩放倍率"), ref Settings.ScaleMultiplier, 0.5f, 3.0f);
 
             if (false && ImGui.TreeNode(PluginText.T("atlas.legacy_map_groups", "Legacy Map Groups")))
             {
@@ -551,7 +551,7 @@
                     // Determine if this node is a routing target. This MUST happen before the
                     // "hide not accessible" cull below: route targets are maps you haven't reached
                     // yet (so they read as not-accessible), and culling them first would mean a path
-                    // is never drawn when "Hide Not Accessible Maps" is on.
+                    // is never drawn when "隐藏无法进入的地图" is on.
                     bool routeTarget = false;
                     uint routeColor = 0;
                     int maxHops = 0;
@@ -566,7 +566,7 @@
 
                     if (Settings.HideCompletedMaps && completed)
                         continue;
-                    // Route targets stay visible even when "Hide Not Accessible Maps" is on, so the
+                    // Route targets stay visible even when "隐藏无法进入的地图" is on, so the
                     // map you're routing to (and its path) isn't hidden along with the rest.
                     if (Settings.HideNotAccessibleMaps && notAccessible && !routeTarget)
                         continue;
@@ -575,7 +575,7 @@
                     if (nodeUi == null)
                         continue;
 
-                    var textSize = ImGui.CalcTextSize(mapName);
+                    var displayMapName = DisplayMapName(mapName);\n                    var textSize = ImGui.CalcTextSize(displayMapName);
                     var nodeCenter = nodeUi.Position + nodeUi.Size * 0.5f;
                     Vector2 drawPosition = nodeCenter - textSize * 0.5f + Settings.AnchorNudge;
 
@@ -614,7 +614,7 @@
                                     labels = new List<(string Text, uint Color)>();
                                     routeLabels[edge] = labels;
                                 }
-                                labels.Add(($"{mapName} ({hops})", routeColor));
+                                labels.Add(($"{displayMapName} ({hops})", routeColor));
                             }
                         }
                         }
@@ -667,7 +667,7 @@
                     }
 
                     drawList.AddRectFilled(bgPos, bgPos + bgSize, ImGuiHelper.Color(backgroundColor), rounding);
-                    drawList.AddText(drawPosition, ImGuiHelper.Color(fontColor), mapName);
+                    drawList.AddText(drawPosition, ImGuiHelper.Color(fontColor), displayMapName);
 
                     if (Settings.ShowNodeIndex)
                     {
@@ -1632,6 +1632,79 @@
             };
         }
 
+        // Display-only translations. The original English map name is retained for matching,
+        // search, route calculation, and game-data compatibility.
+        private static readonly Dictionary<string, string> SimplifiedMapNames = new(StringComparer.OrdinalIgnoreCase)
+        {
+            ["Steaming Springs"] = "蒸汽泉",
+            ["Sinking Spire"] = "沉没尖塔",
+            ["Marrow"] = "骨髓",
+            ["Riverhold"] = "河畔堡",
+            ["Forge"] = "熔炉",
+            ["Necropolis"] = "墓地",
+            ["Lofty Summit"] = "高耸山巅",
+            ["Blooming Field"] = "繁花原野",
+            ["Mineshaft"] = "矿坑",
+            ["Oasis"] = "绿洲",
+            ["Headland"] = "海岬",
+            ["Ravine"] = "峡谷",
+            ["Mausoleum"] = "陵墓",
+            ["The Matriarch Halls"] = "族母大厅",
+            ["Grimhaven"] = "阴森避难所",
+            ["Penitentiary"] = "监牢",
+            ["The Iron Citadel"] = "钢铁城塞",
+            ["The Copper Citadel"] = "铜铸城塞",
+            ["The Stone Citadel"] = "石铸城塞",
+            ["Recruitment Outpost"] = "征募前哨",
+            ["Epitaph"] = "墓志铭",
+            ["Cenotes"] = "天然井",
+            ["Decay"] = "腐朽之地",
+            ["Bloodwood"] = "血木林",
+            ["Riverside"] = "河岸",
+            ["Steppes"] = "草原",
+            ["Steppe"] = "草原",
+            ["Pit"] = "深坑",
+            ["Channel"] = "水道",
+            ["Port"] = "港口",
+            ["Vaal City"] = "瓦尔城",
+            ["Cabaret"] = "歌舞厅",
+            ["Sun Temple"] = "太阳神殿",
+            ["Bazaar"] = "集市",
+            ["Molten Vault"] = "熔火宝库",
+            ["Ice Cave"] = "冰窟",
+            ["Sealed Vault"] = "封印宝库",
+            ["Savannah"] = "稀树草原",
+            ["Plantation"] = "种植园",
+            ["Confluence"] = "汇流处",
+            ["Colony"] = "殖民地",
+            ["Trenches"] = "战壕",
+            ["Willow"] = "柳林",
+            ["The Assembly"] = "集会所",
+            ["Lost Towers"] = "失落高塔",
+            ["Derelict Mansion"] = "废弃宅邸",
+            ["Razed Fields"] = "焦土原野",
+            ["Seepage"] = "渗流地",
+            ["Ghetto"] = "贫民区",
+            ["Augury"] = "占卜所",
+            ["Hive"] = "蜂巢",
+            ["Flotsam"] = "漂流物",
+            ["Bluff"] = "悬崖",
+            ["Wetlands"] = "湿地",
+            ["Sandspit"] = "沙嘴",
+            ["Ornate Chambers"] = "华丽密室",
+            ["Fortress"] = "要塞",
+            ["Sinter Rift"] = "烧结裂隙",
+            ["Rustbowl"] = "锈碗",
+            ["Crypt"] = "地下墓穴",
+            ["Wayward Isle"] = "迷途岛",
+            ["The Exomite Megaliths"] = "异族巨石阵",
+            ["Crux of Nothingness"] = "虚无核心",
+            ["The Stone"] = "石之……",
+        };
+
+        private static string DisplayMapName(string mapName) =>
+            SimplifiedMapNames.TryGetValue(mapName, out var translated) ? translated : mapName;
+
         private static string LocalizedTargetName(string target)
         {
             return target switch
@@ -1652,10 +1725,10 @@
                 ImGui.Checkbox("##route", ref category.DrawPath);
                 ImGui.SameLine();
                 ColorSwatch("##pathText", ref category.FontColor);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.node_text_color_hint", "Node-text color. The path automatically uses the more colorful of the text and background colors."));
+                ImGuiHelper.ToolTip(PluginText.T("atlas.node_text_color_hint", "节点文字颜色。路线会自动采用文字颜色与背景颜色中更鲜艳的一种。"));
                 ImGui.SameLine();
                 ColorSwatch("##background", ref category.BackgroundColor);
-                ImGuiHelper.ToolTip(PluginText.T("atlas.node_background_color_hint", "Node background color. The path automatically uses the more colorful of the text and background colors."));
+                ImGuiHelper.ToolTip(PluginText.T("atlas.node_background_color_hint", "节点背景颜色。路线会自动采用文字颜色与背景颜色中更鲜艳的一种。"));
                 ImGui.SameLine();
                 ImGui.SetNextItemWidth(75);
                 ImGui.SliderInt("##hops", ref category.MaxHops, 1, 200);
@@ -1710,7 +1783,7 @@
 
             ImGui.InputTextWithHint("##newCategory", "新分类名称", ref Settings.GroupNameInput, 256);
             ImGui.SameLine();
-            if (ImGui.Button(PluginText.T("atlas.add_category", "Add category")) && !string.IsNullOrWhiteSpace(Settings.GroupNameInput))
+            if (ImGui.Button(PluginText.T("atlas.add_category", "添加分类")) && !string.IsNullOrWhiteSpace(Settings.GroupNameInput))
             {
                 Settings.MapGroups.Add(new MapGroupSettings(Settings.GroupNameInput.Trim(), Settings.DefaultBackgroundColor, Settings.DefaultFontColor));
                 Settings.GroupNameInput = string.Empty;
