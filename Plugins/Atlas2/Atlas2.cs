@@ -162,7 +162,7 @@
         {
             #region SettingsUI
             ImGui.SeparatorText(PluginText.T("atlas.search_maps", "Search Maps"));
-            ImGui.InputTextWithHint(PluginText.T("atlas.search_map", "Search Map"), "You can search multiple maps at once using a comma separator ','", ref Settings.SearchQuery, 256);
+            ImGui.InputTextWithHint(PluginText.T("atlas.search_map", "Search Map"), "可使用英文逗号“,”分隔，一次搜索多张地图", ref Settings.SearchQuery, 256);
             ImGui.SameLine();
             if (ImGui.SmallButton(PluginText.T("atlas.clear", "Clear")))
                 Settings.SearchQuery = string.Empty;
