@@ -575,7 +575,8 @@
                     if (nodeUi == null)
                         continue;
 
-                    var displayMapName = DisplayMapName(mapName);\n                    var textSize = ImGui.CalcTextSize(displayMapName);
+                    var displayMapName = DisplayMapName(mapName);
+                    var textSize = ImGui.CalcTextSize(displayMapName);
                     var nodeCenter = nodeUi.Position + nodeUi.Size * 0.5f;
                     Vector2 drawPosition = nodeCenter - textSize * 0.5f + Settings.AnchorNudge;
 
